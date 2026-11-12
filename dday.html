@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>D-Day 계산기</title>
+  <link rel="stylesheet" href="style.css">
+
+  <!-- D-Day 결과 카드 꾸미기 (이 페이지에서만 쓰는 스타일) -->
+  <style>
+    .dday-card {
+      margin: 1.5rem auto;
+      max-width: 420px;
+      padding: 2rem 1.5rem;
+      border-radius: 20px;
+      text-align: center;
+      color: #fff;
+      background: linear-gradient(135deg, var(--primary) 0%, #4f8ef7 100%);
+      box-shadow: 0 10px 24px rgba(30, 91, 184, .25);
+    }
+    .dday-card .label {
+      display: inline-block;
+      padding: .2rem .8rem;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, .2);
+      font-size: .85rem;
+    }
+    .dday-card .big {
+      margin: .6rem 0 .2rem;
+      font-size: 3.6rem;
+      font-weight: 800;
+      letter-spacing: -1px;
+      line-height: 1.1;
+    }
+    .dday-card .target { font-size: 1.1rem; font-weight: 600; }
+    .dday-card .today  { margin-top: 1rem; font-size: .9rem; opacity: .85; }
+
+    /* 지난 날짜(D+)는 회색, 오늘(D-Day)은 주황색 카드 */
+    .dday-card.past  { background: linear-gradient(135deg, #6b7280 0%, #9ca3af 100%); }
+    .dday-card.today-card { background: linear-gradient(135deg, #f97316 0%, #fbbf24 100%); }
+    .dday-card.today-card .big { font-size: 2.4rem; } /* 'D-Day 입니다!'는 길어서 조금 작게 */
+
+    .dday-msg { text-align: center; color: #888; }
+    .retry {
+      display: block;
+      width: fit-content;
+      margin: 0 auto;
+      padding: .6rem 1rem;
+      border-radius: 999px;
+      background: var(--primary);
+      color: #fff;
+      text-decoration: none;
+      font-weight: 600;
+    }
+    .retry:hover { background: var(--primary-dark); }
+  </style>
+</head>
+<body>
+<header>
+  <h1>김 남 용</h1>
+  <p class="subtitle">toohotkimchii</p>
+</header>
+<nav>
+  <a href="index.html">Home</a>
+  <a href="about.html">About</a>
+  <a href="portfolio.html">Portfolio</a>
+  <a href="contact.html">Contact</a>
+</nav>
+<main class="container">
+<section>
+  <h2>D-Day 계산기</h2>
+  <p>목표 날짜를 입력하면 오늘부터 남은 날짜를 계산합니다.</p>
+
+  <script>
+    // 1. 오늘 날짜 객체 만들기
+    let now = new Date();
+
+    // 2. prompt()로 연도, 월, 일을 하나씩 입력받기 (입력값은 '문자열')
+    let yearStr = prompt("목표 '연도'를 입력하세요. (예: 2026)");
+    let monthStr = prompt("목표 '월'을 입력하세요. (1 ~ 12)");
+    let dayStr = prompt("목표 '일'을 입력하세요. (1 ~ 31)");
+
+    // 3. 취소를 누르거나(null) 빈칸이면 계산하지 않기
+    if (!yearStr || !monthStr || !dayStr) {
+      document.write("<p class='dday-msg'>계산을 취소했습니다.</p>");
+    } else {
+      // 4. parseInt()로 문자열을 숫자로 바꾸기
+      let year = parseInt(yearStr);
+      let month = parseInt(monthStr);
+      let day = parseInt(dayStr);
+
+      // 5. 목표 날짜 객체 만들기 (월은 0부터 시작하므로 month - 1)
+      let targetDate = new Date(year, month - 1, day);
+
+      // 6. 두 날짜의 차이(밀리초) 구하기
+      let diffMs = targetDate.getTime() - now.getTime();
+
+      // 7. 밀리초 → 날짜(일)로 바꾸고 Math.ceil()로 올림
+      let diffDay = Math.ceil(diffMs / (1000 * 60 * 60 * 24));
+
+      // 8. 결과에 따라 D-Day 문구와 카드 색 정하기
+      let result = "";
+      let cardClass = "dday-card";
+
+      if (isNaN(diffDay)) {
+        // 숫자가 아닌 값을 넣은 경우
+        result = "?";
+      } else if (diffDay > 0) {
+        result = "D-" + diffDay;
+      } else if (diffDay === 0) {
+        result = "D-Day 입니다!";
+        cardClass += " today-card";
+      } else {
+        // 지난 날짜는 음수이므로 Math.abs()로 절댓값
+        result = "D+" + Math.abs(diffDay);
+        cardClass += " past";
+      }
+
+      // 9. document.write()로 결과 카드 출력
+      if (result === "?") {
+        document.write("<p class='dday-msg'>날짜를 숫자로 입력해 주세요.</p>");
+      } else {
+        document.write(
+          "<div class='" + cardClass + "'>" +
+            "<span class='label'>목표 날짜</span>" +
+            "<p class='big'>" + result + "</p>" +
+            "<p class='target'>" + year + "년 " + month + "월 " + day + "일</p>" +
+            "<p class='today'>오늘: " + now.getFullYear() + "년 " +
+              (now.getMonth() + 1) + "월 " + now.getDate() + "일</p>" +
+          "</div>"
+        );
+      }
+    }
+
+    // 다시 계산할 수 있도록 새로고침 버튼 출력
+    document.write("<a class='retry' href='dday.html'>↻ 다른 날짜 계산하기</a>");
+  </script>
+</section>
+</main>
+<footer>
+  <small>&copy; <span id="year"></span> 김남용. All rights reserved.</small>
+</footer>
+<script src="script.js"></script>
+</body>
+</html>

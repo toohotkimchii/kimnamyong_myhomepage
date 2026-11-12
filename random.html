@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>식사 랜덤 뽑기</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>김 남 용</h1>
+  <p class="subtitle">toohotkimchii</p>
+</header>
+<nav>
+  <a href="index.html">Home</a>
+  <a href="about.html">About</a>
+  <a href="portfolio.html">Portfolio</a>
+  <a href="contact.html">Contact</a>
+</nav>
+<main class="container">
+<section>
+  <h2>식사 랜덤 뽑기</h2>
+  <p>콤마(,)로 구분해 입력한 메뉴 중 하나를 무작위로 골라줍니다.</p>
+
+  <script>
+    // 1. prompt()로 콤마(,)로 구분된 항목 입력받기 (기본값 제공)
+    let inputString = prompt("메뉴를 콤마(,)로 구분해 입력하세요.", "짜장면,짬뽕,제육볶음");
+
+    // 2. 취소(null)하거나 빈칸이면 뽑지 않기
+    if (!inputString) {
+      document.write("<p>뽑기를 취소했습니다.</p>");
+    } else {
+      // 3. split(',')으로 문자열을 배열로 바꾸기
+      let items = inputString.split(',');
+
+      // 4. Math.random() * 배열 길이 → Math.floor()로 내려서 0 ~ (길이-1) 정수 만들기
+      let index = Math.floor(Math.random() * items.length);
+
+      // 5. 배열에서 index번째 항목 꺼내기
+      let choice = items[index];
+
+      // 6. trim()으로 앞뒤 공백 제거 (" 짬뽕 " → "짬뽕")
+      choice = choice.trim();
+
+      // 7. 결과 출력
+      document.write("<p>입력한 메뉴: " + inputString + "</p>");
+      document.write("<h3>오늘의 메뉴는 <strong>" + choice + "</strong> 입니다! 🍽️</h3>");
+    }
+
+    document.write("<p><a href='random.html'>↻ 다시 뽑기</a></p>");
+  </script>
+</section>
+</main>
+<footer>
+  <small>&copy; <span id="year"></span> 김남용. All rights reserved.</small>
+</footer>
+<script src="script.js"></script>
+</body>
+</html>
