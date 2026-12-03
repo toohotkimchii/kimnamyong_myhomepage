@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>실습 3: DOM 스타일 변환기</title>
+  <link rel="stylesheet" href="style.css">
+
+  <!-- 슬라이드의 초기 스타일 (템플릿 헤더가 가운데 정렬로 바뀌지 않도록 body 대신 section에 적용) -->
+  <style>
+    .style-lab {
+      font-family: 'Noto Sans KR', sans-serif;
+      text-align: center;
+      padding: 30px 10px;
+    }
+    /* 타겟 문장 기본 스타일 */
+    #target {
+      font-size: 20px;
+      font-weight: bold;
+      padding: 20px;
+      border: 2px solid #ccc;
+      margin: 20px auto;
+      width: 80%;
+      transition: all 0.3s; /* 부드러운 전환 효과 */
+    }
+    .style-lab button {
+      padding: 10px 15px;
+      font-size: 16px;
+      margin: 5px;
+      cursor: pointer;
+      background-color: #eee;
+      color: #222;
+      border: 1px solid #999;
+      border-radius: 5px;
+    }
+    .style-lab button:hover {
+      background-color: #ddd;
+    }
+  </style>
+
+  <script>
+    // 1. 글자색 변경: 빨강(red)
+    function changeColor() {
+      var obj = document.getElementById("target");
+      obj.style.color = "red";
+    }
+
+    // 2. 크게 보기: 글자 크기 32px
+    function changeSize() {
+      var obj = document.getElementById("target");
+      obj.style.fontSize = "32px";
+    }
+
+    // 3. 배경 강조: 배경색 노랑(yellow)
+    function changeBackground() {
+      var obj = document.getElementById("target");
+      obj.style.backgroundColor = "yellow";
+    }
+
+    // 4. 숨기기/보이기 (토글)
+    //    현재 display가 none이면 block으로, 아니면 none으로 바꿉니다.
+    function toggleVisibility() {
+      var obj = document.getElementById("target");
+      if (obj.style.display == "none") {
+        obj.style.display = "block";
+      } else {
+        obj.style.display = "none";
+      }
+    }
+  </script>
+</head>
+<body>
+<header>
+  <h1>김 남 용</h1>
+  <p class="subtitle">toohotkimchii</p>
+</header>
+<nav>
+  <a href="index.html">Home</a>
+  <a href="about.html">About</a>
+  <a href="portfolio.html">Portfolio</a>
+  <a href="contact.html">Contact</a>
+</nav>
+<main class="container">
+<section class="style-lab">
+  <h2>실습 3: DOM 스타일 변환기</h2>
+  <hr>
+
+  <!-- 스타일을 바꿀 타겟 문장 -->
+  <p id="target">이 문장의 스타일을 바꿔보세요!</p>
+
+  <!-- 4개의 버튼: onclick으로 함수 연결 -->
+  <button onclick="changeColor()">글자색 변경</button>
+  <button onclick="changeSize()">크게 보기</button>
+  <button onclick="changeBackground()">배경 강조</button>
+  <button onclick="toggleVisibility()">숨기기/보이기</button>
+</section>
+</main>
+<footer>
+  <small>&copy; <span id="year"></span> 김남용. All rights reserved.</small>
+</footer>
+<script src="script.js"></script>
+</body>
+</html>

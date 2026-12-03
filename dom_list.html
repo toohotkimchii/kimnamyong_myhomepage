@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>실습 4: 댓글 추가/삭제</title>
+  <link rel="stylesheet" href="style.css">
+
+  <style>
+    #commentList {
+      list-style-type: none; /* 기본 불릿 제거 */
+      padding: 0;
+    }
+    #commentList li {
+      background-color: #f1f1f1;
+      margin: 5px 0;
+      padding: 10px;
+      border-bottom: 1px solid #ccc;
+      border-radius: 6px;
+      cursor: pointer; /* 클릭 가능하다는 표시 */
+    }
+    #commentList li:hover {
+      background-color: #ffdddd; /* 마우스를 올리면 삭제 경고색 */
+    }
+    #commentList li:hover::after {
+      content: " (클릭하여 삭제)";
+      color: red;
+      font-size: 0.8em;
+      font-weight: bold;
+    }
+  </style>
+
+  <script>
+    // 댓글 추가 함수
+    function addComment() {
+      // 1. prompt()로 댓글 내용 입력받기
+      var inputStr = prompt("추가할 댓글 내용을 입력하세요:", "오늘 수업 너무 재밌어요!");
+
+      // 2. 입력값이 있을 때만 추가 (취소=null, 빈칸/공백만 입력도 제외)
+      if (inputStr != null && inputStr.trim() != "") {
+
+        // 3. 부모 요소(ul) 찾기
+        var parent = document.getElementById("commentList");
+
+        // 4. 새로운 요소(li) 생성 및 내용 채우기
+        var newLi = document.createElement("li");
+        newLi.innerHTML = inputStr;
+
+        // 5. 클릭하면 삭제되는 이벤트 등록
+        newLi.onclick = function () {
+          var p = this.parentElement; // 부모(ul) 찾기
+          p.removeChild(this);        // 부모에서 나(this)를 삭제
+        };
+
+        // 6. 부모 요소에 갖다 붙이기
+        parent.appendChild(newLi);
+      }
+    }
+  </script>
+</head>
+<!-- 페이지가 로드되면 prompt() 창이 바로 뜨도록 onload에서 실행 -->
+<body onload="addComment()">
+<header>
+  <h1>김 남 용</h1>
+  <p class="subtitle">toohotkimchii</p>
+</header>
+<nav>
+  <a href="index.html">Home</a>
+  <a href="about.html">About</a>
+  <a href="portfolio.html">Portfolio</a>
+  <a href="contact.html">Contact</a>
+</nav>
+<main class="container">
+<section>
+  <h2>실습 4: 댓글 추가/삭제</h2>
+  <p>추가된 댓글을 클릭하면 해당 댓글이 삭제됩니다.</p>
+  <button onclick="addComment()">+ 댓글 추가하기</button>
+  <hr>
+
+  <h3>댓글 목록</h3>
+  <ul id="commentList"></ul>
+</section>
+</main>
+<footer>
+  <small>&copy; <span id="year"></span> 김남용. All rights reserved.</small>
+</footer>
+<script src="script.js"></script>
+</body>
+</html>

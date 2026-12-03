@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>실습 5: 스마트 피자 주문서</title>
+  <link rel="stylesheet" href="style.css">
+
+  <style>
+    /* 메뉴 박스 */
+    #menu_box {
+      border: 1px solid #333;
+      padding: 15px;
+      margin-bottom: 15px;
+      border-radius: 6px;
+    }
+    #menu_box div { margin: 8px 0; }
+    /* 템플릿의 input 너비(100%)가 체크박스·수량칸에 적용되지 않도록 되돌리기 */
+    #menu_box input[type="checkbox"] { width: auto; }
+    #menu_box input[type="number"]   { width: 60px; padding: .2rem .4rem; }
+    #addr  { width: 100%; }
+    #total { width: 140px; font-weight: bold; }
+    .order-buttons input { width: auto; padding: .6rem 1rem; cursor: pointer; }
+  </style>
+
+  <script>
+    /* 기능 1: 가격 계산 (onchange / onkeyup)
+       총액 = Σ(체크된 메뉴 가격 × 수량) */
+    function recalc() {
+      var total = 0;
+      var checks = document.getElementsByClassName("menu-check");
+      var qtys = document.getElementsByClassName("menu-qty");
+
+      for (var i = 0; i < checks.length; i++) {
+        if (checks[i].checked) { // 체크된 항목만 계산
+          var price = parseInt(checks[i].value);
+          var quantity = parseInt(qtys[i].value);
+
+          // 수량 칸을 비우거나 0 이하를 넣으면 NaN이 되지 않도록 1개로 계산
+          if (isNaN(quantity) || quantity < 1) {
+            quantity = 1;
+          }
+          total += price * quantity;
+        }
+      }
+      document.getElementById("total").value = total;
+    }
+
+    /* 기능 2: 배달 주소 확인 (onblur)
+       주소를 비운 채로 다른 곳을 누르면 경고 후 주소 칸으로 포커스를 되돌립니다. */
+    function checkAddress() {
+      var addr = document.getElementById("addr");
+      if (addr.value.trim() == "") {
+        alert("배달 받으실 주소를 입력해주세요!");
+        addr.focus();
+      }
+    }
+
+    /* 기능 3: 주문 전송 제어 (onsubmit)
+       0원이면 주문을 막고, 성공해도 페이지 이동 없이 알림창만 띄웁니다. */
+    function validate(e) {
+      var total = parseInt(document.getElementById("total").value);
+      var addr = document.getElementById("addr").value.trim();
+
+      if (total == 0) {
+        alert("메뉴를 선택해주세요.");
+      } else if (addr == "") {
+        alert("배달 받으실 주소를 입력해주세요!");
+      } else {
+        alert("주문 완료! 총액: " + total + "원");
+      }
+
+      e.preventDefault(); // 페이지 이동(전송) 막기
+      return false;
+    }
+
+    /* 초기화 버튼을 누르면 입력칸이 비워진 다음 합계도 0원으로 다시 계산 */
+    function resetOrder() {
+      setTimeout(recalc, 0);
+    }
+  </script>
+</head>
+<body>
+<header>
+  <h1>김 남 용</h1>
+  <p class="subtitle">toohotkimchii</p>
+</header>
+<nav>
+  <a href="index.html">Home</a>
+  <a href="about.html">About</a>
+  <a href="portfolio.html">Portfolio</a>
+  <a href="contact.html">Contact</a>
+</nav>
+<main class="container">
+<section>
+  <h2>실습 5: 스마트 피자 주문서</h2>
+  <hr>
+
+  <form action="#" onsubmit="return validate(event)" onreset="resetOrder()">
+
+    <div id="menu_box">
+      <h4>[메뉴 선택]</h4>
+      <div>
+        <input type="checkbox" class="menu-check" value="15000" onchange="recalc()"> 콤비네이션 피자 (15,000원)
+        <input type="number" class="menu-qty" value="1" min="1" onchange="recalc()" onkeyup="recalc()"> 개
+      </div>
+      <div>
+        <input type="checkbox" class="menu-check" value="12000" onchange="recalc()"> 페퍼로니 피자 (12,000원)
+        <input type="number" class="menu-qty" value="1" min="1" onchange="recalc()" onkeyup="recalc()"> 개
+      </div>
+      <div>
+        <input type="checkbox" class="menu-check" value="2000" onchange="recalc()"> 치즈 토핑 추가 (2,000원)
+        <input type="number" class="menu-qty" value="1" min="1" onchange="recalc()" onkeyup="recalc()"> 개
+      </div>
+      <div>
+        <input type="checkbox" class="menu-check" value="1500" onchange="recalc()"> 콜라 1.25L (1,500원)
+        <input type="number" class="menu-qty" value="1" min="1" onchange="recalc()" onkeyup="recalc()"> 개
+      </div>
+    </div>
+
+    배달 주소: <input type="text" id="addr" onblur="checkAddress()" placeholder="주소를 입력하세요">
+    <br><br>
+
+    주문 합계: <input type="text" id="total" value="0" readonly> 원
+    <br><br>
+
+    <div class="order-buttons">
+      <input type="submit" value="주문하기">
+      <input type="reset" value="초기화">
+    </div>
+  </form>
+</section>
+</main>
+<footer>
+  <small>&copy; <span id="year"></span> 김남용. All rights reserved.</small>
+</footer>
+<script src="script.js"></script>
+</body>
+</html>

@@ -24,7 +24,7 @@
 
   <script>
     // 1. prompt()로 콤마(,)로 구분된 항목 입력받기 (기본값 제공)
-    let inputString = prompt("메뉴를 콤마(,)로 구분해 입력하세요.", "짜장면,짬뽕,제육볶음");
+    let inputString = prompt("메뉴를 콤마(,)로 구분해 입력하세요.", "후라이드치킨,양념치킨,간장양념치킨");
 
     // 2. 취소(null)하거나 빈칸이면 뽑지 않기
     if (!inputString) {
@@ -39,7 +39,7 @@
       // 5. 배열에서 index번째 항목 꺼내기
       let choice = items[index];
 
-      // 6. trim()으로 앞뒤 공백 제거 (" 짬뽕 " → "짬뽕")
+      // 6. trim()으로 앞뒤 공백 제거 (" 양념치킨 " → "양념치킨")
       choice = choice.trim();
 
       // 7. 결과 출력
