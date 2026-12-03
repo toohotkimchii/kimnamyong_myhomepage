@@ -4,7 +4,7 @@
 
 ### 👋 광운대학교 소프트웨어학부 **김남용**의 개인 홈페이지
 
-HTML · CSS · JavaScript를 배우며 한 학기 동안 직접 만들고 고쳐 온 실습 저장소입니다.
+HTML · CSS · JavaScript로 만든 개인 홈페이지와 실습 페이지 모음입니다.
 
 <br />
 
@@ -54,14 +54,13 @@ HTML · CSS · JavaScript를 배우며 한 학기 동안 직접 만들고 고쳐
 
 <table>
   <tr>
-    <td width="120" align="center"><h1>🤖</h1></td>
+    <td width="120" align="center"><h1>💼</h1></td>
     <td>
-      <b>AI 활용 포트폴리오 홈페이지</b> &nbsp;·&nbsp; <code>toohotkimchii_page/</code> &nbsp;·&nbsp; 9주차<br /><br />
-      AI에게 <b>HTML → CSS → JavaScript</b> 순서로 나누어 요청하고, 결과를 직접 검토·수정해 완성한 페이지입니다.<br />
-      민트 테마 · 카드형 레이아웃 · 반응형 디자인<br /><br />
+      <b>포트폴리오 홈페이지</b> &nbsp;·&nbsp; <code>toohotkimchii_page/</code> &nbsp;·&nbsp; 9주차<br /><br />
+      자기소개와 프로젝트를 한 페이지에 담은 민트 테마의 포트폴리오 홈페이지입니다.<br />
+      카드형 레이아웃 · 반응형 디자인<br /><br />
       <code>소개 문구 앞뒤 넘기기</code> <code>카테고리 필터</code> <code>좋아요</code> <code>메뉴 활성 표시</code> <code>연락 폼 확인</code><br /><br />
-      👉 <a href="https://toohotkimchii.github.io/kimnamyong_myhomepage/toohotkimchii_page/">사이트 보기</a> &nbsp;|&nbsp;
-      📄 <a href="./toohotkimchii_page/README.md">제작 과정 · 사용한 프롬프트 보기</a>
+      👉 <a href="https://toohotkimchii.github.io/kimnamyong_myhomepage/toohotkimchii_page/">사이트 보기</a>
     </td>
   </tr>
 </table>
@@ -96,19 +95,8 @@ kimnamyong_myhomepage/
 ├── 🚗 event_car.html      # 실습 6 · 키보드 자동차
 ├── 🎨 style.css           # 공통 스타일 (CSS 변수로 색상 관리)
 ├── ⚡ script.js           # 푸터 연도 자동 표시
-└── 📁 toohotkimchii_page/ # 9주차 AI 활용 포트폴리오 홈페이지
+└── 📁 toohotkimchii_page/ # 9주차 포트폴리오 홈페이지
 ```
-
-<br />
-
-## 🛤️ Progress
-
-- [x] 기본 템플릿 업로드 · 이름 · 소개 · 학력 · 연락처 작성
-- [x] **9주차** — AI를 활용한 포트폴리오 홈페이지 제작
-- [x] **11주차** — JS 코어 객체로 D-Day 계산기 · 랜덤 뽑기
-- [x] **13주차** — DOM 제어로 스타일 변환기 · 댓글 추가/삭제
-- [x] **14주차** — 이벤트 프로그래밍으로 피자 주문서 · 키보드 자동차
-- [x] 모든 실습을 Portfolio 페이지에 연결하고 GitHub Pages로 배포
 
 <br />
 
